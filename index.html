@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vapi SDR Workflow Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grid"></div>
+    </div>
+
+    <header class="hero">
+      <div class="badge">Vapi SDR Command Center</div>
+      <h1>SDR Workflow Console</h1>
+      <p class="subtitle">Fast, standardized, and built for next-lead momentum.</p>
+      <div class="meta">
+        <div class="pill">Target response time: 2 hours max</div>
+        <div class="pill">Ideal: within minutes</div>
+      </div>
+    </header>
+
+    <nav class="top-tabs" aria-label="Primary navigation">
+      <button class="tab-btn active" data-tab="bulletin">Bulletin</button>
+      <button class="tab-btn" data-tab="workflow">Workflow</button>
+      <button class="tab-btn" data-tab="weekly">Weekly Sprint</button>
+      <button class="tab-btn" data-tab="projects">Side Projects</button>
+      <button class="tab-btn" data-tab="search">Search</button>
+    </nav>
+
+    <main>
+      <section id="bulletin" class="tab-panel active" aria-labelledby="bulletin-title">
+        <div class="section-header">
+          <div>
+            <h2 id="bulletin-title">Daily Bulletin</h2>
+            <p class="section-sub">Communicate today’s priorities, high-value leads, and urgent updates.</p>
+          </div>
+          <div class="session-actions">
+            <button class="ghost" data-reset="bulletin">Clear Bulletin</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Today’s Update</h3>
+            <p class="label">Team Broadcast</p>
+            <textarea class="input" data-store="bulletin-update" rows="8" placeholder="Write the most important updates for the SDR team..."></textarea>
+          </article>
+          <article class="card">
+            <h3>Priority Leads</h3>
+            <p class="label">Lead List</p>
+            <textarea class="input" data-store="bulletin-leads" rows="8" placeholder="List priority leads, accounts, or hot inbound sign-ups..."></textarea>
+          </article>
+        </div>
+
+        <article class="card wide">
+          <div class="card-header">
+            <h3>Action Items</h3>
+            <span class="status-tag">Must-do today</span>
+          </div>
+          <div class="action-input">
+            <input class="input" data-action-input type="text" placeholder="Add action item and hit Enter" />
+            <button class="ghost" data-action-add>Add</button>
+          </div>
+          <ul class="action-list" data-action-list></ul>
+        </article>
+      </section>
+
+      <section id="workflow" class="tab-panel" aria-labelledby="workflow-title">
+        <div class="section-header">
+          <div>
+            <h2 id="workflow-title">Workflow</h2>
+            <p class="section-sub">Navigate leads with keyboard speed. Hit Enter to move to the next lead.</p>
+          </div>
+          <div class="session-actions">
+            <button class="ghost" data-next-lead>Next Lead (Enter)</button>
+          </div>
+        </div>
+
+        <div class="session-switch" aria-label="Choose workflow">
+          <span class="switch-label">Choose Workflow</span>
+          <button class="session-btn active" data-session="inbound">Inbound</button>
+          <button class="session-btn" data-session="outbound">Outbound</button>
+        </div>
+
+        <div class="lead-strip">
+          <div>
+            <p class="label">Current Lead</p>
+            <h3 data-current-lead>Finch AI — Rachel Thompson</h3>
+            <p class="muted">Use Enter to advance. Notes persist automatically.</p>
+          </div>
+          <div class="lead-queue">
+            <span class="label">Queue</span>
+            <div class="queue-items" data-queue></div>
+          </div>
+        </div>
+
+        <section id="inbound" class="session active" aria-label="Inbound workflow">
+          <div class="workflow-grid">
+            <article class="card">
+              <div class="card-header">
+                <h3>1. Lead Source</h3>
+                <span class="status-tag">Inbound</span>
+              </div>
+              <div class="sub-tabs" data-lead-source="inbound">
+                <button class="sub-tab active" data-source="sales-form">Sales Form</button>
+                <button class="sub-tab" data-source="product-signup">Product Sign-Up</button>
+              </div>
+              <div class="source-panel" data-source-panel="sales-form">
+                <p class="label">Sales Form Leads</p>
+                <ul class="lead-list">
+                  <li class="lead-item active">Finch AI — Rachel Thompson</li>
+                  <li class="lead-item">Vertex Health — Omar Shah</li>
+                  <li class="lead-item">Nova Retail — Erin Lo</li>
+                </ul>
+              </div>
+              <div class="source-panel hidden" data-source-panel="product-signup">
+                <p class="label">Product Sign-up Leads</p>
+                <ul class="lead-list">
+                  <li class="lead-item">Echo Banking — Luis Morales</li>
+                  <li class="lead-item">Drift Logistics — Kayla J</li>
+                  <li class="lead-item">Pulse Realty — Anika Rao</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>2. Research Lead</h3>
+              <p class="label">Account Intel</p>
+              <div class="field">
+                <span>Company Overview</span>
+                <textarea class="input" data-store="inbound-company" rows="3" placeholder="Company size, funding, product focus..."></textarea>
+              </div>
+              <div class="field">
+                <span>Voice AI Use Case</span>
+                <textarea class="input" data-store="inbound-usecase" rows="3" placeholder="What Vapi could power for them..."></textarea>
+              </div>
+              <div class="field">
+                <span>Predicted Pain</span>
+                <textarea class="input" data-store="inbound-pain" rows="3" placeholder="Why they need Vapi now..."></textarea>
+              </div>
+              <div class="field">
+                <span>Best Outreach Hook</span>
+                <textarea class="input" data-store="inbound-hook" rows="2" placeholder="Most compelling angle..."></textarea>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>3. Qualify Lead & Decide Strategy</h3>
+              <p class="label">Lead Score</p>
+              <div class="score-meter">
+                <input type="range" min="0" max="10" value="7" data-score="inbound" />
+                <div class="score-output"><span data-score-value="inbound">7</span>/10</div>
+              </div>
+              <div class="score-result" data-score-result="inbound">Enterprise Outreach Sequence</div>
+              <div class="field">
+                <span>Qualification Notes</span>
+                <textarea class="input" data-store="inbound-qual" rows="4" placeholder="Signals, intent level, and risk... "></textarea>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h3>4. Outreach Message</h3>
+                <span class="status-tag" data-sequence-label="inbound">Enterprise</span>
+              </div>
+              <div class="field">
+                <span>Core Narrative</span>
+                <textarea class="input" data-store="inbound-core" rows="2" placeholder="Shared message across channels..."></textarea>
+                <button class="ghost small" data-apply-core="inbound">Apply to all</button>
+              </div>
+              <div class="outreach-stack">
+                <div>
+                  <p class="label">Email</p>
+                  <textarea class="input" data-store="inbound-email" rows="4" placeholder="Write the email..."></textarea>
+                </div>
+                <div>
+                  <p class="label">LinkedIn</p>
+                  <textarea class="input" data-store="inbound-linkedin" rows="3" placeholder="LinkedIn message..."></textarea>
+                </div>
+                <div>
+                  <p class="label">Call</p>
+                  <textarea class="input" data-store="inbound-call" rows="3" placeholder="Call opener + next step..."></textarea>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="outbound" class="session" aria-label="Outbound workflow">
+          <div class="outbound-tabs">
+            <button class="sub-tab active" data-outbound="channel2">Channel 2</button>
+            <button class="sub-tab" data-outbound="channel3">Channel 3</button>
+          </div>
+
+          <div class="channel-panel" data-outbound-panel="channel2">
+            <div class="workflow-grid">
+              <article class="card">
+                <div class="card-header">
+                  <h3>1. Lead Source</h3>
+                  <span class="status-tag">Outbound</span>
+                </div>
+                <div class="sub-tabs" data-lead-source="outbound">
+                  <button class="sub-tab active" data-source="product-users">Product Users</button>
+                  <button class="sub-tab" data-source="exec-events">Executive-Events</button>
+                  <button class="sub-tab" data-source="adhoc">Ad-hoc Lists</button>
+                </div>
+                <div class="source-panel" data-source-panel="product-users">
+                  <p class="label">Product Users</p>
+                  <ul class="lead-list">
+                    <li class="lead-item active">Helio Health — Dana Kim</li>
+                    <li class="lead-item">Atlas AI — Brian Wu</li>
+                    <li class="lead-item">Lumen Labs — Priya Singh</li>
+                  </ul>
+                </div>
+                <div class="source-panel hidden" data-source-panel="exec-events">
+                  <p class="label">Executive-Events</p>
+                  <ul class="lead-list">
+                    <li class="lead-item">Summit Tech — Andrea Cruz</li>
+                    <li class="lead-item">Apollo Bank — Jason Miles</li>
+                    <li class="lead-item">Opal Med — Sean Tran</li>
+                  </ul>
+                </div>
+                <div class="source-panel hidden" data-source-panel="adhoc">
+                  <p class="label">Ad-hoc Lists</p>
+                  <ul class="lead-list">
+                    <li class="lead-item">Zenith Auto — Aria Chen</li>
+                    <li class="lead-item">Beacon Ops — Matt Coles</li>
+                    <li class="lead-item">Tempo Retail — Cole Rivera</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="card">
+                <h3>2. Research Lead</h3>
+                <p class="label">Outbound Intel</p>
+                <div class="field">
+                  <span>Company Overview</span>
+                  <textarea class="input" data-store="outbound-company" rows="3" placeholder="Company size, focus, market signals..."></textarea>
+                </div>
+                <div class="field">
+                  <span>Voice AI Use Case</span>
+                  <textarea class="input" data-store="outbound-usecase" rows="3" placeholder="Use case to highlight... "></textarea>
+                </div>
+                <div class="field">
+                  <span>Predicted Pain</span>
+                  <textarea class="input" data-store="outbound-pain" rows="3" placeholder="Why Vapi now..."></textarea>
+                </div>
+                <div class="field">
+                  <span>Best Outreach Hook</span>
+                  <textarea class="input" data-store="outbound-hook" rows="2" placeholder="Most compelling angle..."></textarea>
+                </div>
+              </article>
+
+              <article class="card">
+                <h3>3. Qualify Lead & Decide Strategy</h3>
+                <p class="label">Lead Score</p>
+                <div class="score-meter">
+                  <input type="range" min="0" max="10" value="6" data-score="outbound" />
+                  <div class="score-output"><span data-score-value="outbound">6</span>/10</div>
+                </div>
+                <div class="score-result" data-score-result="outbound">Disqualification Outreach Sequence</div>
+                <div class="field">
+                  <span>Qualification Notes</span>
+                  <textarea class="input" data-store="outbound-qual" rows="4" placeholder="Signals, intent level, and risk... "></textarea>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <h3>4. Outreach Message</h3>
+                  <span class="status-tag" data-sequence-label="outbound">Disqualification</span>
+                </div>
+                <div class="field">
+                  <span>Core Narrative</span>
+                  <textarea class="input" data-store="outbound-core" rows="2" placeholder="Shared message across channels..."></textarea>
+                  <button class="ghost small" data-apply-core="outbound">Apply to all</button>
+                </div>
+                <div class="outreach-stack">
+                  <div>
+                    <p class="label">Email</p>
+                    <textarea class="input" data-store="outbound-email" rows="4" placeholder="Write the email..."></textarea>
+                  </div>
+                  <div>
+                    <p class="label">LinkedIn</p>
+                    <textarea class="input" data-store="outbound-linkedin" rows="3" placeholder="LinkedIn message..."></textarea>
+                  </div>
+                  <div>
+                    <p class="label">Call</p>
+                    <textarea class="input" data-store="outbound-call" rows="3" placeholder="Call opener + next step..."></textarea>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="channel-panel hidden" data-outbound-panel="channel3">
+            <div class="workflow-grid two-rows">
+              <article class="card">
+                <div class="card-header">
+                  <h3>1. Choose Accounts</h3>
+                  <span class="status-tag">AE Assignment</span>
+                </div>
+                <div class="ae-grid">
+                  <label><input type="checkbox" data-store="ae-1" />AE 1</label>
+                  <label><input type="checkbox" data-store="ae-2" />AE 2</label>
+                  <label><input type="checkbox" data-store="ae-3" />AE 3</label>
+                  <label><input type="checkbox" data-store="ae-4" />AE 4</label>
+                  <label><input type="checkbox" data-store="ae-5" />AE 5</label>
+                  <label><input type="checkbox" data-store="ae-6" />AE 6</label>
+                </div>
+                <textarea class="input" data-store="channel3-accounts" rows="3" placeholder="List target accounts per AE..."></textarea>
+              </article>
+
+              <article class="card">
+                <h3>2. Research Accounts</h3>
+                <p class="label">Account Intel</p>
+                <textarea class="input" data-store="channel3-research" rows="6" placeholder="Key findings, funding, products, signals..."></textarea>
+              </article>
+
+              <article class="card">
+                <h3>3. Prioritize Accounts</h3>
+                <p class="label">Priority Ranking</p>
+                <textarea class="input" data-store="channel3-priority" rows="6" placeholder="Rank accounts by fit, urgency, and potential..."></textarea>
+              </article>
+
+              <article class="card">
+                <h3>4. Prospect</h3>
+                <p class="label">Roles to Target</p>
+                <textarea class="input" data-store="channel3-prospect" rows="6" placeholder="Best personas + departments to reach out to..."></textarea>
+              </article>
+
+              <article class="card">
+                <h3>5. Research People</h3>
+                <p class="label">Contact Intel</p>
+                <textarea class="input" data-store="channel3-people" rows="6" placeholder="Notes on decision makers and influencers..."></textarea>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <h3>6. Outreach</h3>
+                  <span class="status-tag">Channel 3</span>
+                </div>
+                <div class="outreach-stack">
+                  <div>
+                    <p class="label">Email</p>
+                    <textarea class="input" data-store="channel3-email" rows="3" placeholder="Email message..."></textarea>
+                  </div>
+                  <div>
+                    <p class="label">LinkedIn</p>
+                    <textarea class="input" data-store="channel3-linkedin" rows="3" placeholder="LinkedIn message..."></textarea>
+                  </div>
+                  <div>
+                    <p class="label">Call</p>
+                    <textarea class="input" data-store="channel3-call" rows="3" placeholder="Call opener + CTA..."></textarea>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="weekly" class="tab-panel" aria-labelledby="weekly-title">
+        <div class="section-header">
+          <div>
+            <h2 id="weekly-title">Weekly Sprint</h2>
+            <p class="section-sub">Sprint goals, KPIs, and focus themes.</p>
+          </div>
+          <div class="session-actions">
+            <button class="ghost" data-reset="weekly">Reset Sprint</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Weekly Objectives</h3>
+            <textarea class="input" data-store="weekly-goals" rows="8" placeholder="List the core objectives for the sprint..."></textarea>
+          </article>
+          <article class="card">
+            <h3>KPIs + Targets</h3>
+            <textarea class="input" data-store="weekly-kpis" rows="8" placeholder="Pipeline created, meetings booked, follow-ups..."></textarea>
+          </article>
+        </div>
+        <article class="card wide">
+          <h3>Blockers + Support Needed</h3>
+          <textarea class="input" data-store="weekly-blockers" rows="5" placeholder="What is slowing the team down?"></textarea>
+        </article>
+      </section>
+
+      <section id="projects" class="tab-panel" aria-labelledby="projects-title">
+        <div class="section-header">
+          <div>
+            <h2 id="projects-title">Side Projects</h2>
+            <p class="section-sub">Experiments, automation ideas, and long-term initiatives.</p>
+          </div>
+          <div class="session-actions">
+            <button class="ghost" data-reset="projects">Reset Projects</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Active Initiatives</h3>
+            <textarea class="input" data-store="projects-active" rows="8" placeholder="List active projects and owners..."></textarea>
+          </article>
+          <article class="card">
+            <h3>Backlog</h3>
+            <textarea class="input" data-store="projects-backlog" rows="8" placeholder="Ideas to revisit later..."></textarea>
+          </article>
+        </div>
+      </section>
+
+      <section id="search" class="tab-panel" aria-labelledby="search-title">
+        <div class="section-header">
+          <div>
+            <h2 id="search-title">Search</h2>
+            <p class="section-sub">Find notes, leads, and sequences across the console.</p>
+          </div>
+        </div>
+        <article class="card wide">
+          <div class="search-bar">
+            <input class="input" data-search-input type="text" placeholder="Search across bulletin + workflow notes..." />
+            <button class="ghost" data-search-button>Search</button>
+          </div>
+          <div class="search-results" data-search-results>
+            <p class="muted">Results will appear here.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Keep the tempo high. Response speed compounds results.</p>
+    </footer>
+
+    <div class="modal" data-modal>
+      <div class="modal-content">
+        <h3>Switch lead source?</h3>
+        <p>Confirm before leaving this lead source. Notes are saved, but your queue will change.</p>
+        <div class="modal-actions">
+          <button class="ghost" data-modal-cancel>Cancel</button>
+          <button class="primary" data-modal-confirm>Switch</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
